@@ -475,6 +475,50 @@ class Voice {
       };
     }
 
+    // High frame rate / high resolution qualities.
+    // voice-ingress removes anyone whose track has more pixels than
+    // width*height of the limit, so only offer what fits ([0, 0] = unlimited).
+    const maxPixels =
+      limit[0] === 0 || limit[1] === 0 ? Infinity : limit[0] * limit[1];
+    const hq: {
+      name: ScreenShareQualityName;
+      fullName: string;
+      width: number;
+      height: number;
+      frameRate: number;
+      maxBitrate: number;
+    }[] = [
+      { name: "high60", fullName: "1080p 60FPS", width: 1920, height: 1080, frameRate: 60, maxBitrate: 8_000_000 },
+      { name: "qhd60", fullName: "1440p 60FPS", width: 2560, height: 1440, frameRate: 60, maxBitrate: 15_000_000 },
+      { name: "uhd60", fullName: "4K 60FPS", width: 3840, height: 2160, frameRate: 60, maxBitrate: 30_000_000 },
+    ];
+    for (const q of hq) {
+      if (q.width * q.height > maxPixels) continue;
+      qualities[q.name] = {
+        name: q.name,
+        fullName: q.fullName,
+        contentHint: "motion",
+        resolution: { width: q.width, height: q.height, frameRate: q.frameRate },
+        encoding: { maxBitrate: q.maxBitrate, maxFramerate: q.frameRate, priority: "high" },
+      };
+    }
+
+    // Source resolution at 60 FPS, only when the server allows at least 4K
+    // (an ultrawide/4K monitor would otherwise exceed the limit).
+    if (maxPixels >= 3840 * 2160) {
+      qualities.source60 = {
+        name: "source60",
+        fullName: "Source 60FPS",
+        contentHint: "motion",
+        resolution: {
+          width: limit[0] || 3840,
+          height: limit[1] || 2160,
+          frameRate: 60,
+        },
+        encoding: { maxBitrate: 30_000_000, maxFramerate: 60, priority: "high" },
+      };
+    }
+
     return qualities;
   }
 
