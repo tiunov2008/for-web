@@ -503,9 +503,30 @@ export class Voice {
       frameRate: number;
       maxBitrate: number;
     }[] = [
-      { name: "high60", fullName: "1080p 60FPS", width: 1920, height: 1080, frameRate: 60, maxBitrate: 8_000_000 },
-      { name: "qhd60", fullName: "1440p 60FPS", width: 2560, height: 1440, frameRate: 60, maxBitrate: 15_000_000 },
-      { name: "uhd60", fullName: "4K 60FPS", width: 3840, height: 2160, frameRate: 60, maxBitrate: 30_000_000 },
+      {
+        name: "high60",
+        fullName: "1080p 60FPS",
+        width: 1920,
+        height: 1080,
+        frameRate: 60,
+        maxBitrate: 8_000_000,
+      },
+      {
+        name: "qhd60",
+        fullName: "1440p 60FPS",
+        width: 2560,
+        height: 1440,
+        frameRate: 60,
+        maxBitrate: 15_000_000,
+      },
+      {
+        name: "uhd60",
+        fullName: "4K 60FPS",
+        width: 3840,
+        height: 2160,
+        frameRate: 60,
+        maxBitrate: 30_000_000,
+      },
     ];
     for (const q of hq) {
       if (q.width * q.height > maxPixels) continue;
@@ -513,8 +534,16 @@ export class Voice {
         name: q.name,
         fullName: q.fullName,
         contentHint: "motion",
-        resolution: { width: q.width, height: q.height, frameRate: q.frameRate },
-        encoding: { maxBitrate: q.maxBitrate, maxFramerate: q.frameRate, priority: "high" },
+        resolution: {
+          width: q.width,
+          height: q.height,
+          frameRate: q.frameRate,
+        },
+        encoding: {
+          maxBitrate: q.maxBitrate,
+          maxFramerate: q.frameRate,
+          priority: "high",
+        },
       };
     }
 
@@ -530,7 +559,11 @@ export class Voice {
           height: limit[1] || 2160,
           frameRate: 60,
         },
-        encoding: { maxBitrate: 30_000_000, maxFramerate: 60, priority: "high" },
+        encoding: {
+          maxBitrate: 30_000_000,
+          maxFramerate: 60,
+          priority: "high",
+        },
       };
     }
 
